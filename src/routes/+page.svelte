@@ -5,11 +5,11 @@ This is your page!
 <script>
   // Import all the news furniture components
   import ArticleHeader from '$lib/components/Article/ArticleHeader.svelte';
-  import ArticleBody from '$lib/components/Article/ArticleBody.svelte';
-  import Blockquote from '$lib/components/Article/Blockquote.svelte';
   import Image from '$lib/components/Media/Image.svelte';
   import RelatedLinks from '$lib/components/Article/RelatedLinks.svelte';
-
+  import lobbyData from '$lib/data/lobby.json';
+  import Card from '$lib/components/Data/Card.svelte';
+  
   // Article metadata
   let headline = 'Become a force for good. Join our next class.';
   let byline = 'NYCity News Service';
@@ -32,6 +32,12 @@ This is your page!
       href: 'https://palewi.re/docs/coding-the-news/scripts/week-2/',
     },
   ];
+
+  const candidates = $derived(
+    Array.from(
+      new Map((lobbyData.results ?? []).map((candidate) => [candidate.candidate_id, candidate])).values()
+    )
+  );
 </script>
 
 <!-- This sets the page title in the browser tab -->
@@ -56,67 +62,41 @@ This is your page!
     credit="Craig Newmark Graduate School of Journalism"
   />
 
-  <!-- Article Body: The main story text with proper typography -->
-  <ArticleBody>
-    <p class="dropcap">
-      At the Craig Newmark Graduate School of Journalism at the City University
-      of New York, change is in our DNA. That comes of being born in 2006, as
-      the digital revolution was transforming our profession in ways none of us
-      could have imagined.
-    </p>
+  <section class="candidate-section" aria-label="Candidates">
+    <h2>Candidates</h2>
 
-    <p>
-      We fashioned a school to teach the latest storytelling, entrepreneurial,
-      and technological skills alongside reporting, writing, and ethics. Beyond
-      that, we’ve crafted a culture that spurns complacency, that isn’t afraid
-      to pivot before the ground under us shifts.
-    </p>
-
-    <p>
-      Our mission is to serve the public interest – by training new journalists
-      from varied economic, racial, and cultural backgrounds who will bring
-      much-needed diversity to newsrooms, by helping mid-career journalists
-      retool their skills, and by partnering with other media organizations to
-      find new paths to excellence.
-    </p>
-
-    <Blockquote attribution="Craig Newmark Graduate School of Journalism">
-      <p>We invite you to be part of our world.</p>
-    </Blockquote>
-
-    <p>
-      Our low tuition rates, along with the added backing of private donors,
-      allow candidates for our master’s degrees in journalism and engagement
-      journalism to receive a world-class education at an affordable price. We
-      also offer a unique bilingual master’s in journalism for students fluent
-      in English and Spanish.
-    </p>
-
-    <p>
-      Our three media centers provide research, training, thought leadership,
-      industry meet-ups, and financial support for quality journalistic work.
-    </p>
-
-    <p>
-      We also offer a robust professional education program through regular
-      evening and weekend workshops. And we support in-depth reporting projects
-      of professional journalists through fellowship grants.
-    </p>
-
-    <p>
-      Classes are led by accomplished full-time faculty and adjuncts, who tap
-      their networks to help students and graduates find internships, freelance
-      opportunities and — the ultimate prize — jobs.
-    </p>
-
-    <p>
-      At a time when our profession is reeling from financial pressures and lack
-      of trust, the Newmark Graduate School of Journalism is committed to
-      producing the next generation of skilled, ethically minded, and diverse
-      journalists.
-    </p>
-  </ArticleBody>
+    {#if candidates.length}
+      <div class="candidate-grid">
+        {#each candidates as candidate (candidate.candidate_id)}
+          <Card>
+            <h3>{candidate.candidate_first_name} {candidate.candidate_last_name}</h3>
+            <p>{candidate.candidate_party} · {candidate.candidate_office_state} {candidate.candidate_office_district}</p>
+            <p>{candidate.committee?.name}</p>
+             <p>{candidate.support_oppose_indicator}</p>
+          </Card>
+        {/each}
+      </div>
+    {:else}
+      <p>No candidates were loaded.</p>
+    {/if}
+  </section>
 
   <!-- Related Stories: Links to other articles -->
   <RelatedLinks title="Related Stories" links={relatedStories} />
 </div>
+
+<style lang="scss">
+  .candidate-section {
+    margin: 2rem 0;
+
+    h2 {
+      margin: 0 0 1rem;
+    }
+  }
+
+  .candidate-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+</style>
