@@ -42,7 +42,7 @@ This is your page!
 
 <!-- This sets the page title in the browser tab -->
 <svelte:head>
-  <title>{headline} | NYCity News Service</title>
+  <title>{headline} | How OpenAI is Changing the 2026 Election</title>
   <meta
     name="description"
     content="At the Craig Newmark Graduate School of Journalism at the City University of New York, change is in our DNA. That comes of being born in 2006, as the digital revolution was transforming our profession in ways none of us could have imagined."
