@@ -56,7 +56,7 @@ This is your page!
 
   <!-- Lead Image: Animated gif of students at the journalism school -->
   <Image
-    src="/example-photo.gif"
+    src="/head_pic/element5-digital-T9CXBZLUvic-unsplash.jpg"
     alt="The Craig Newmark Graduate School of Journalism is at 219 West 40th Street in Midtown Manhattan."
     caption="The Craig Newmark Graduate School of Journalism is at 219 West 40th Street in Midtown Manhattan."
     credit="Craig Newmark Graduate School of Journalism"
@@ -68,11 +68,23 @@ This is your page!
     {#if candidates.length}
       <div class="candidate-grid">
         {#each candidates as candidate (candidate.candidate_id)}
-          <Card>
+          <Card
+            cardClass={candidate.candidate_party === 'DEM'
+              ? 'candidate-card--dem'
+              : candidate.candidate_party === 'REP'
+                ? 'candidate-card--rep'
+                : ''}
+          >
             <h3>{candidate.candidate_first_name} {candidate.candidate_last_name}</h3>
             <p>{candidate.candidate_party} · {candidate.candidate_office_state} {candidate.candidate_office_district}</p>
             <p>{candidate.committee?.name}</p>
-             <p>{candidate.support_oppose_indicator}</p>
+            <p>
+              {candidate.support_oppose_indicator === 'S'
+                ? 'Support'
+                : candidate.support_oppose_indicator === 'O'
+                  ? 'Oppose'
+                  : candidate.support_oppose_indicator}
+            </p>
           </Card>
         {/each}
       </div>
@@ -98,5 +110,15 @@ This is your page!
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 1rem;
+  }
+
+  :global(.card.candidate-card--dem) {
+    background: #e7f1ff;
+    border-color: #b8d6ff;
+  }
+
+  :global(.card.candidate-card--rep) {
+    background: #ffe9e9;
+    border-color: #ffc4c4;
   }
 </style>

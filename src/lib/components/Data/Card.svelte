@@ -5,7 +5,7 @@ Card.svelte — A card container with optional image, link, and footer actions.
 <script>
   import { asset } from '$app/paths';
 
-  let { href = '', image = '', imageAlt = '', children, footer } = $props();
+  let { href = '', image = '', imageAlt = '', cardClass = '', children, footer } = $props();
 
   // Resolve local images (those starting with /) using asset()
   // but not external URLs (http://, https://, //, data:)
@@ -33,11 +33,11 @@ Card.svelte — A card container with optional image, link, and footer actions.
 {/snippet}
 
 {#if href}
-  <a {href} class="card card-link">
+  <a {href} class={`card card-link ${cardClass}`.trim()}>
     {@render cardContent()}
   </a>
 {:else}
-  <div class="card">
+  <div class={`card ${cardClass}`.trim()}>
     {@render cardContent()}
   </div>
 {/if}
