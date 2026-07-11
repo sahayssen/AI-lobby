@@ -9,9 +9,9 @@ This is your page!
   import RelatedLinks from '$lib/components/Article/RelatedLinks.svelte';
   import lobbyData from '$lib/data/lobby.json';
   import Card from '$lib/components/Data/Card.svelte';
-  
+
   // Article metadata
-  let headline = 'Become a force for good. Join our next class.';
+  let headline = 'How OpenAI\'s SuperPAC is Changing the 2026 Election';
   let byline = 'NYCity News Service';
   let pubDate = '2026-01-31';
 
@@ -49,19 +49,23 @@ This is your page!
   />
 </svelte:head>
 
-<!-- Your page content goes here -->
-<div class="container">
-  <!-- Article Header: Headline, byline, and publication date -->
-  <ArticleHeader {headline} {byline} {pubDate} />
+
+<div class="container-wide">
+ <ArticleHeader {headline} />
+</div>
+<div class="container-wide topsy">
 
   <!-- Lead Image: Animated gif of students at the journalism school -->
+   <div class="container">
   <Image
     src="/head_pic/element5-digital-T9CXBZLUvic-unsplash.jpg"
     alt="The Craig Newmark Graduate School of Journalism is at 219 West 40th Street in Midtown Manhattan."
     caption="The Craig Newmark Graduate School of Journalism is at 219 West 40th Street in Midtown Manhattan."
     credit="Craig Newmark Graduate School of Journalism"
   />
-
+  </div>
+</div>
+<div class="container">
   <section class="candidate-section" aria-label="Candidates">
     <h2>Candidates</h2>
 
@@ -93,7 +97,6 @@ This is your page!
     {/if}
   </section>
 
-  <!-- Related Stories: Links to other articles -->
   <RelatedLinks title="Related Stories" links={relatedStories} />
 </div>
 
@@ -104,6 +107,10 @@ This is your page!
     h2 {
       margin: 0 0 1rem;
     }
+  }
+
+  .topsy{
+    background-color: #000478;
   }
 
   .candidate-grid {

@@ -98,8 +98,10 @@ USAGE EXAMPLE:
 <style lang="scss">
   @use '../../styles' as *;
 
+
   .article-header {
     margin-bottom: var(--spacing-md);
+    background-color: #fa6a6a;
   }
 
   .meta {

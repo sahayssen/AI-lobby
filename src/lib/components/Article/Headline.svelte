@@ -22,15 +22,37 @@ USAGE EXAMPLE:
   @use '../../styles' as *;
 
   .headline {
-    font-family: var(--font-serif);
+    font-family: "Geist Pixel", sans-serif;
     font-size: var(--font-size-5xl);
     font-weight: var(--font-weight-bold);
     line-height: var(--leading-tight);
-    color: var(--color-dark);
+    color: #2500f6;
     margin-bottom: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    padding: 2rem;
 
     @include tablet {
       font-size: var(--font-size-6xl);
     }
   }
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz@9..40&family=Geist+Pixel&display=swap');
+
+.dm-sans {
+  font-family: "DM Sans", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.geist-pixel {
+  font-family: "Geist Pixel", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-style: normal;
+  font-variation-settings:
+    "ELSH" 0;
+}
+
 </style>

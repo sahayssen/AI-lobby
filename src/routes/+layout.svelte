@@ -9,7 +9,6 @@ Use it for headers, footers, and navigation that appear on all pages.
   import '../app.scss';
 
   // Import site-wide components
-  import SiteHeader from '$lib/components/Layout/SiteHeader.svelte';
   import SiteFooter from '$lib/components/Layout/SiteFooter.svelte';
 
   // Access page-level settings (from +page.js)
@@ -18,10 +17,6 @@ Use it for headers, footers, and navigation that appear on all pages.
   // In Svelte 5, we use $props() to receive the page content
   let { children } = $props();
 </script>
-
-{#if page.data.showHeader !== false}
-  <SiteHeader />
-{/if}
 
 <main>
   <!-- This renders the current page's content -->
